@@ -1,0 +1,23 @@
+# Active mod_rewrite (une seule fois)
+RewriteEngine On
+
+# 1) Forcer HTTPS (si pas déjà en HTTPS)
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# 2) Rediriger /inscriptions-2025/ -> /page-inscriptions/
+#    (avant les autres règles pour éviter toute interférence)
+RewriteRule ^inscriptions-2025/?$ /page-inscriptions/ [R=301,L]
+
+# ----- Tes ErrorDocument -----
+ErrorDocument 401 /error.php
+ErrorDocument 403 /error.php
+ErrorDocument 404 /error.php
+ErrorDocument 500 /error.php
+
+# ----- Tes autres règles (réécritures internes) -----
+Options +Indexes
+RewriteRule ^album-(.*)/(.*)/$ /album.php?a=$1&p=$2 [L,QSA]
+RewriteRule ^album-(.*)/$ /album.php?a=$1&p=0 [L,QSA]
+RewriteRule ^albums/$ /album.php?a=0&p=0 [L,QSA]
+RewriteRule ^page-(.*)/$ /$1.php [L,QSA]
